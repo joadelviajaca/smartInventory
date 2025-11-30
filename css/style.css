@@ -1,0 +1,111 @@
+:root {
+    --primary: #3b82f6;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --alert: #ef4444;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: var(--bg);
+    padding: 20px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: var(--card);
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.kpi h3 {
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+.big-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1e293b;
+}
+
+.mini-list {
+    padding-left: 20px;
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.alert h3 {
+    color: var(--alert);
+}
+
+/* Formulario y Tabla */
+.form-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+input,
+select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th,
+td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+button {
+    padding: 8px 15px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.secondary {
+    background: #94a3b8;
+}
+
+.delete-btn {
+    background: var(--alert);
+    margin-left: 5px;
+}
+
+.edit-btn {
+    background: #f59e0b;
+}
+
+.hidden {
+    display: none;
+}

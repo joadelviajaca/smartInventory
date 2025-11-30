@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartInventory</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>⚡ SmartInventory</h1>
+            <p>Gestión de Stock y Analítica en Tiempo Real</p>
+        </header>
+
+        <section class="dashboard-grid">
+            <div class="card kpi">
+                <h3>Valor Total del Stock</h3>
+                <div id="total-value" class="big-number">0 €</div>
+                <small>Suma de (Precio x Stock)</small>
+            </div>
+            <div class="card kpi">
+                <h3>Producto más Valioso</h3>
+                <div id="most-expensive" class="highlight-text">-</div>
+            </div>
+            <div class="card kpi">
+                <h3>Distribución por Categoría</h3>
+                <ul id="category-breakdown" class="mini-list"></ul>
+            </div>
+            <div class="card kpi alert">
+                <h3>⚠️ Stock Crítico (< 5)</h3>
+                <ul id="low-stock-list" class="mini-list"></ul>
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="management-section">
+            
+            <div class="card form-card">
+                <h3 id="form-title">Nuevo Producto</h3>
+                <form id="product-form">
+                    <input type="hidden" id="edit-id">
+                    <div class="form-grid">
+                        <input type="text" id="nombre" placeholder="Nombre" required>
+                        <select id="categoria" required>
+                            <option value="" disabled selected>Categoría</option>
+                            <option value="Portátiles">Portátiles</option>
+                            <option value="Monitores">Monitores</option>
+                            <option value="Periféricos">Periféricos</option>
+                            <option value="Accesorios">Accesorios</option>
+                        </select>
+                        <input type="number" id="precio" placeholder="Precio (€)" min="0" required>
+                        <input type="number" id="stock" placeholder="Stock Inicial" min="0" required>
+                    </div>
+                    <div class="btn-container">
+                        <button type="submit" id="btn-submit">Guardar</button>
+                        <button type="button" id="btn-cancel" class="secondary hidden">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card table-card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Producto</th>
+                            <th>Categoría</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-table"></tbody>
+                </table>
+            </div>
+
+        </section>
+    </div>
+
+    <script src="./js/script.js"></script>
+</body>
+</html>
